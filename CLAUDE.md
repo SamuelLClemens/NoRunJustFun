@@ -15,7 +15,8 @@ site: www.gardenoosh.com (see `CNAME`). Remote: SamuelLClemens/NoRunJustFun (`or
 - `docs/`: content-spec, rig-spec, finance-audit, learning audits, security-headers
 
 ## Hard rules
-- Never commit to `main`. Branch, PR, the owner merges. (Two direct commits, a86ae74 and
+- Never commit to `main`. Branch, PR, then Claude merges its own PR once CI is green and cleans
+  up (owner rule, 2026-12-04). Never bypass a check. (Two direct commits, a86ae74 and
   89d3d06, broke this in June 2026; accepted as history.)
 - Bump `CACHE_VERSION` in `sw.js` with every shipped change, or installed apps stay stale.
 - Every `PRECACHE` path must exist or the service worker install fails. Check after edits.
