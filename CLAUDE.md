@@ -1,5 +1,7 @@
 # Garden Moves (project CLAUDE.md)
 
+@docs/PLAYBOOK.md
+
 Single source of truth for this repo. Global rules in `~/.claude/CLAUDE.md` also apply.
 Plan: `docs/PLAN.md`. Status: parked since June 2026 (parked 2026-12-04).
 
@@ -23,7 +25,7 @@ site: www.gardenoosh.com (see `CNAME`). Remote: SamuelLClemens/NoRunJustFun (`or
 - Safe for a body-aware audience: no crunches, sit-ups or full planks (diastasis-recti aware).
 - No secrets, tokens or PII. No accounts, no tracking; data stays on the device.
 - No em dashes in text the owner reads.
-- Legal or consent questions go to Omer Hanegbi or Omri Siri.
+- Legal or consent questions: the owner decides; Claude gives no legal advice, presents neutral options.
 
 ## Verify
 - Serve locally: `python3 scripts/serve.py`. Check content: `python3 -I scripts/validate_content.py`.
