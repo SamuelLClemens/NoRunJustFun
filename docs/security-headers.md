@@ -24,13 +24,12 @@ host. The local preview server ignores the file, so it never affects development
 ## Content-Security-Policy — why each allowance exists
 
 - `default-src 'self'` — everything defaults to first-party only.
-- `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net`
+- `script-src 'self' 'sha256-UgmQuy5XoYajQJcDPhkppNoPV6/7XoYrOXwOuyDiynQ=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net`
   - `'self'` — the app's ES modules.
-  - `'unsafe-inline'` — required only for the inline `<script type="importmap">` in
-    `index.html` (maps the `three` bare specifier). The app injects no inline event
-    handlers and HTML-escapes all dynamic content (enforced by the validator), so the
-    residual XSS surface is minimal. To drop this, replace the importmap with a relative
-    `three` import and remove `'unsafe-inline'`.
+  - `'sha256-…'` — the inline `<script type="importmap">` in `index.html` (maps the `three`
+    bare specifier). This is the same hash as the meta CSP in `index.html`, so the header
+    no longer allows all inline scripts. Update the hash whenever the importmap changes.
+    Checked in headless Chrome: no CSP violation on load.
   - `'wasm-unsafe-eval'` — the on-device models (Kokoro voice, Whisper transcription)
     run via WebAssembly (ONNX Runtime Web). **Without this, those features break.**
   - `https://cdn.jsdelivr.net` — the kokoro-js and @huggingface/transformers ES bundles.
